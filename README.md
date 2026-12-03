@@ -15,7 +15,7 @@ npm start
 Для режима разработки с автоматическим перезапуском:
 
 ```bash
-npm start
+npm run dev
 ```
 
 ## Проверка DI Container
