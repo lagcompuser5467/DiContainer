@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>CampusPay — платёжная система колледжа</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">C</span>
+        <span><b>CampusPay</b><small>COLLEGE FINANCE</small></span>
+      </a>
+      <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> Обзор</a>
+      <a class="nav-item" href="#new-payment"><span>＋</span> Новый платёж</a>
+      <a class="nav-item" href="#history"><span>↗</span> История операций</a>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><b>Сервер активен</b><small>Node.js · DI Container</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1>Платежи колледжа</h1></div>
+        <div class="profile"><div class="avatar">А</div><div><b>Администратор</b><small>Учебный проект</small></div></div>
+      </header>
+
+      <section id="overview">
+        <div class="welcome">
+          <div><div class="eyebrow light">CAMPUSPAY / DASHBOARD</div><h2>Финансовые операции<br>в одном месте.</h2><p>Демонстрационная система оплаты обучения с архитектурой Dependency Injection.</p></div>
+          <div class="welcome-icon">₽</div>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card"><div class="stat-top"><span>Всего операций</span><span class="stat-icon blue">↗</span></div><strong id="total-count">0</strong><small>За текущий запуск сервера</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Успешные платежи</span><span class="stat-icon green">✓</span></div><strong id="success-count">0</strong><small>Демонстрационные операции</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Общая сумма</span><span class="stat-icon violet">₽</span></div><strong id="total-amount">0 ₽</strong><small>Сумма созданных платежей</small></article>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel payment-panel" id="new-payment">
+          <div class="panel-heading"><div><div class="eyebrow">НОВАЯ ОПЕРАЦИЯ</div><h3>Создать платёж</h3></div><span class="pill">DEMO MODE</span></div>
+          <form id="payment-form">
+            <label for="studentId">ID студента</label>
+            <input id="studentId" name="studentId" value="student-101" maxlength="40" required>
+            <label for="purpose">Назначение платежа</label>
+            <select id="purpose" name="purpose">
+              <option>Оплата обучения</option>
+              <option>Оплата общежития</option>
+              <option>Дополнительные занятия</option>
+              <option>Прочие услуги колледжа</option>
+            </select>
+            <label for="amount">Сумма, ₽</label>
+            <div class="amount-wrap"><span>₽</span><input id="amount" name="amount" type="number" min="1" max="1000000" step="1" placeholder="Например, 15000" required></div>
+            <button type="submit" id="submit-btn"><span>Создать платёж</span><b>→</b></button>
+            <p class="form-note">Это демонстрация. Реальное списание денежных средств не выполняется.</p>
+            <div id="form-message" class="message" aria-live="polite"></div>
+          </form>
+        </article>
+
+        <article class="panel architecture-panel">
+          <div class="panel-heading"><div><div class="eyebrow">DEPENDENCY INJECTION</div><h3>Жизненные циклы DI</h3></div><span class="di-symbol">DI</span></div>
+          <div class="lifetime"><div class="life-icon singleton">S</div><div class="life-copy"><b>Singleton</b><small>Один экземпляр на всё приложение</small><span>Logger · PaymentGateway</span></div><i>01</i></div>
+          <div class="lifetime"><div class="life-icon scoped">Sc</div><div class="life-copy"><b>Scoped</b><small>Один экземпляр на HTTP-запрос</small><span>StudentService · PaymentService</span></div><i>02</i></div>
+          <div class="lifetime"><div class="life-icon transient">T</div><div class="life-copy"><b>Transient</b><small>Новый экземпляр при каждом запросе</small><span>ReceiptService</span></div><i>03</i></div>
+          <div class="architecture-foot"><span class="pulse"></span>Контейнер зарегистрировал 5 зависимостей</div>
+        </article>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading"><div><div class="eyebrow">ТРАНЗАКЦИИ</div><h3>Последние операции</h3></div><button class="refresh-btn" id="refresh-btn">↻ Обновить</button></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>СТУДЕНТ</th><th>НАЗНАЧЕНИЕ</th><th>СУММА</th><th>ЧЕК</th><th>СТАТУС</th></tr></thead>
+          <tbody id="payments-body"><tr><td colspan="5" class="empty">Операций пока нет. Создайте первый платёж.</td></tr></tbody></table>
+        </div>
+      </section>
+      <footer>CampusPay <span>Учебный проект на Node.js · DI Container</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

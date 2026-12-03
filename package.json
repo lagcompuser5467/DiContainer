@@ -1,0 +1,12 @@
+{
+  "name": "college-payment-di-web",
+  "version": "1.1.0",
+  "description": "Веб-приложение платёжной системы колледжа с DI Container",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
